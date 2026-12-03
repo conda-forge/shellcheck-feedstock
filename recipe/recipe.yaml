@@ -1,5 +1,5 @@
 context:
-  version: "0.11.0"
+  version: "0.12.0"
 
 package:
   name: shellcheck
@@ -9,22 +9,22 @@ source:
   - if: not linux
     then:
       url: https://github.com/koalaman/shellcheck/archive/v${{ version }}.tar.gz
-      sha256: 8b07554f92e4fbfc33f1539a1f475f21c6503ceae8f806efcc518b1f529f7102
+      sha256: 613e86f171ea29e9078e0503c7a97e0059fec6f9d77f10e314d7c7aea81dac2a
   - if: linux and x86_64
     then:
       url: https://github.com/koalaman/shellcheck/releases/download/v${{ version }}/shellcheck-v${{ version }}.linux.x86_64.tar.xz
-      sha256: 8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
+      sha256: 28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
   - if: linux and aarch64
     then:
       url: https://github.com/koalaman/shellcheck/releases/download/v${{ version }}/shellcheck-v${{ version }}.linux.aarch64.tar.xz
-      sha256: 12b331c1d2db6b9eb13cfca64306b1b157a86eb69db83023e261eaa7e7c14588
+      sha256: ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491
   - if: linux and riscv64
     then:
       url: https://github.com/koalaman/shellcheck/releases/download/v${{ version }}/shellcheck-v${{ version }}.linux.riscv64.tar.xz
-      sha256: 693c987777e7b524dd311d9b8c704885a39c889c9804bb1ef1fd29b48567b0b3
+      sha256: c914d84906c0e0d6036827e4d53737b2b828ff443c910b2b8e1ac4e2048c1742
 
 build:
-  number: 2
+  number: 0
   dynamic_linking:
     missing_dso_allowlist:
       - if: osx
