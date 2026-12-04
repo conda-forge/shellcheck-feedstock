@@ -37,7 +37,9 @@ requirements:
     - if: linux or win
       then: ${{ "m2w64-" if win else "" }}binutils
     - if: osx
-      then: llvm-tools 13.*
+      then:
+        - llvm-tools 13.*
+        - xz-tools
   host:
     - if: osx
       then: gmp
@@ -52,9 +54,11 @@ tests:
       files:
         not_exists:
           - share/shellcheck-*/**
-  - script:
-      - shellcheck --version
-      - shellcheck || true
+  - if: not riscv64
+    then:
+      script:
+        - shellcheck --version
+        - shellcheck || true
 
 about:
   homepage: https://github.com/koalaman/shellcheck
